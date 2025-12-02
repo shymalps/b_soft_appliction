@@ -1,0 +1,27 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// OPTIONAL: move build folder outside android/ for better performance
+gradle.projectsEvaluated {
+    rootProject.subprojects { subproject ->
+        subproject.buildDir = "${rootProject.projectDir}/../build/${subproject.name}"
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
